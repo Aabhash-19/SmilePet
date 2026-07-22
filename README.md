@@ -2,10 +2,13 @@
 
 > **Spreading positivity, happiness, and mental well-being through real smiles and playful gamification.**
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://smile-pet.vercel.app/)
 [![Next.js Version](https://img.shields.io/badge/Next.js-16.2-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-[![Database](https://img.shields.io/badge/Database-SQLite_&_Prisma-3982?style=for-the-badge&logo=prisma)](https://www.prisma.io/)
+[![Database](https://img.shields.io/badge/Database-PostgreSQL_&_Prisma-336791?style=for-the-badge&logo=postgresql)](https://www.prisma.io/)
 [![Face Tracking](https://img.shields.io/badge/Face_Mesh-MediaPipe-00b0ff?style=for-the-badge&logo=google)](https://developers.google.com/mediapipe)
+
+🔗 **Official Deployment:** [smile-pet.vercel.app](https://smile-pet.vercel.app/)
 
 ---
 
@@ -70,7 +73,7 @@ Spend your Smile Coins on items:
 Access profile settings from the top navbar:
 - Update username or profile password.
 - View joining date.
-- Choose a profile picture preset (emoji) or upload your own avatar (persisted as Base64 in SQLite).
+- Choose a profile picture preset (emoji) or upload your own avatar (persisted as Base64 in PostgreSQL).
 
 ---
 
@@ -85,14 +88,14 @@ Access profile settings from the top navbar:
 
 ### Backend & Database
 - **Prisma ORM:** Database abstractions, type safety, and clean migrations.
-- **SQLite (Better-SQLite3):** Lightweight local file database perfect for single-server and hobby applications.
+- **PostgreSQL (Supabase):** Highly scalable relational cloud database utilizing connection pooling for low latency and high concurrency.
 - **JSON Web Tokens (JWT) & Bcryptjs:** Secure password hashing and token-based API authentication.
 
 ---
 
 ## 🚀 Quick Local Setup
 
-Follow these steps to run SmilePet on your computer:
+Follow these steps to run SmilePet locally:
 
 ### 1. Prerequisites
 Make sure you have [Node.js (v18+)](https://nodejs.org/) installed.
@@ -104,22 +107,23 @@ cd SmilePet
 npm install
 ```
 
-### 3. Setup the Database
-Generate your Prisma client and run migrations to create the local SQLite database file:
-```bash
-npx prisma migrate dev --name init
-```
-
-*(Optional) Seed the shop with default items:*
-```bash
-node prisma/seed.js
-```
-
-### 4. Create Environment Variables
+### 3. Configure Local Environment
 Create a file named `.env` in the project root:
 ```env
 JWT_SECRET="generate-a-long-random-string-here"
 NODE_ENV="development"
+DATABASE_URL="postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[REGION].pooler.supabase.com:6543/postgres"
+```
+
+### 4. Setup the Database
+Generate your Prisma client and sync schema definitions to your database:
+```bash
+npx prisma db push
+```
+
+*Seed the shop with default items:*
+```bash
+node prisma/seed.js
 ```
 
 ### 5. Start the Development Server
@@ -133,9 +137,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 🌐 Production Deployment
 
-Since the app uses **SQLite**, it requires persistent storage to keep user data between server restarts:
-1. **Railway (Recommended):** Setup a Next.js service, mount a volume at `/app/prisma` pointing to your DB, and configure `JWT_SECRET` in settings.
-2. **Vercel + Supabase:** If deploying to Vercel, change `provider = "sqlite"` to `"postgresql"` in your `schema.prisma` and connect to a free database on Supabase.
+The project is pre-configured to deploy on **Vercel** with a **Supabase** backend:
+
+1. **Deploy Database:** Create a project on Supabase and run `npx prisma db push` and `node prisma/seed.js` locally to initialize it.
+2. **Deploy Frontend:** Connect your repository on Vercel, set `DATABASE_URL` (pooler string on port 6543), `JWT_SECRET`, and `NODE_ENV=production` as environment variables.
+3. Click **Deploy**! Vercel handles the rest.
 
 ---
 
