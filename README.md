@@ -1,40 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# SmilePet
 
-## Getting Started
+SmilePet is a joyful, gamified web experience where users can share a smile, earn rewards, and care for a lovable digital pet. The project’s core mission is simple and heartfelt: spreading positivity through smiles and gamification.
 
-First, run the development server:
+At its heart, SmilePet turns everyday happiness into a loop of encouragement, self-expression, and playful progress. Every smile becomes a small act of light, and every smile is rewarded with coins that help users nurture their pet, unlock goodies, and build a warm routine around wellbeing.
+
+## 🌟 The Vision
+
+SmilePet exists to make positivity feel tangible.
+
+Instead of treating happiness as something abstract, the app turns it into a living interaction:
+
+- Smile into the camera and receive instant feedback
+- Earn Smile Coins for meaningful progress
+- Adopt and care for a pet that responds to your daily habits
+- Unlock items, decorate your experience, and stay engaged through playful loops
+
+The motto is clear: spreading positivity through smiles and gamification.
+
+## ✨ What the Project Does
+
+SmilePet blends three experiences into one cohesive app:
+
+1. Smile analysis through the webcam
+2. Pet care and emotional companionship
+3. A reward-driven shop and progression system
+
+When a user smiles, the app analyzes facial cues using computer vision and translates that moment into a score. That score can earn virtual rewards, which then feed into pet care, shop purchases, and personal progression.
+
+## 🧠 Core Features
+
+- Webcam-based smile detection and scoring
+- Real-time facial landmark visualization
+- Daily smile reward system with a capped earning limit
+- Pet adoption with adorable cat, dog, panda, and dragon companions
+- Pet interaction mechanics such as play, cleaning, and sleep
+- Shop system with food, treats, toys, clothes, and accessories
+- Inventory and item management
+- Wallet and transaction history
+- Activity logging and daily progression tracking
+- Authentication and profile management
+
+## 🛠️ Tech Stack
+
+The app is built with a modern full-stack setup:
+
+- Next.js for the application shell, API routes, and server-side rendering
+- React for the interactive frontend experience
+- TypeScript for safer app development and maintainable logic
+- Tailwind CSS for a polished, modern UI
+- Prisma ORM with SQLite for database modeling and persistence
+- MediaPipe FaceLandmarker for real-time facial analysis
+- JWT and bcrypt for secure authentication
+- Lucide React for clean icons and visual clarity
+
+### How the stack is used
+
+- Next.js and React power the dashboard, camera experience, pet UI, shop, and inventory views.
+- TypeScript keeps the API and UI logic consistent and easier to extend.
+- Prisma and SQLite store users, pets, transactions, smile sessions, shop items, and activities.
+- MediaPipe enables webcam-based smile detection and visual overlays in the camera view.
+- JWT and bcrypt secure login, registration, and protected user actions.
+
+## 🧩 Project Structure
+
+A quick overview of the main areas:
+
+- src/pages — app pages and API routes
+- src/components — webcam capture and pet visualization components
+- src/utils — authentication, database access, and smile analysis logic
+- prisma — schema and seed data for the app’s persistence layer
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
+
+```bash
+npm install
+npx prisma generate
+npx prisma db push
+node prisma/seed.js
+npm run dev
+```
+
+Then open http://localhost:3000 in your browser.
+
+## ▶️ Available Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 💡 Why It Stands Out
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+SmilePet is more than a cute app. It combines wellbeing, engagement, and game design in a single experience:
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+- It makes positivity visible
+- It encourages repeated interaction through light rewards
+- It creates a relationship between the user and their digital companion
+- It turns a simple smile into a meaningful, memorable moment
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## ❤️ Summary
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+SmilePet is a heartfelt digital experience built around one simple belief: a smile can brighten the day, and when shared, it can become the start of something joyful. By blending emotion, interaction, and gamification, the app aims to make kindness, happiness, and progress feel wonderfully alive.
