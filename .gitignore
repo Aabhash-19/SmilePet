@@ -7,6 +7,7 @@
 # Never commit secrets, API keys, or JWT secrets
 .env
 .env.*
+!.env.example
 .env.local
 .env.development
 .env.production
