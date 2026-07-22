@@ -1,8 +1,11 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
 
 const prismaClientSingleton = () => {
-  const adapter = new PrismaBetterSqlite3({ url: "file:./prisma/dev.db" });
+  const connectionString = process.env.DATABASE_URL || "postgresql://postgres:postgres@localhost:5432/smilepet";
+  const pool = new Pool({ connectionString });
+  const adapter = new PrismaPg(pool);
   return new PrismaClient({ adapter });
 };
 
